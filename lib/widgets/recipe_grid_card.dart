@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:resepku/models/recipe.dart';
 import 'package:resepku/pages/detail_page.dart';
 import 'package:resepku/providers/favorite_provider.dart';
+import 'package:resepku/widgets/recipe_hero.dart';
 import 'package:resepku/widgets/recipe_image.dart';
 
 class RecipeGridCard extends StatelessWidget {
@@ -29,14 +30,24 @@ class RecipeGridCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  RecipeImage(url: recipe.image, cacheWidth: 500),
+                  RecipeHero(
+                    recipeId: recipe.id,
+                    child: RecipeImage(url: recipe.image, cacheWidth: 500),
+                  ),
                   Positioned(
                     top: 4,
                     right: 4,
                     child: IconButton.filledTonal(
-                      icon: Icon(
-                        isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: isFavorite ? Colors.red : null,
+                      // Animasi skala yang sama dengan RecipeTile (key wajib berbeda)
+                      icon: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        transitionBuilder: (child, animation) =>
+                            ScaleTransition(scale: animation, child: child),
+                        child: Icon(
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
+                          key: ValueKey(isFavorite),
+                          color: isFavorite ? Colors.red : null,
+                        ),
                       ),
                       onPressed: () =>
                           context.read<FavoriteProvider>().toggle(recipe),

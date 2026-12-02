@@ -1,3 +1,4 @@
+import 'package:resepku/providers/favorite_provider.dart';
 import 'package:resepku/providers/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +28,9 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     // Future dibuat SEKALI di initState, bukan di build()
     _recipesFuture = context.read<RecipeService>().fetchRecipes();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<FavoriteProvider>().load();
+    });
   }
 
   // Membuat Future baru, lalu setState agar FutureBuilder memakainya
